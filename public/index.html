@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halal Toyyiban Tracker</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.7.0/ethers.umd.min.js"></script>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            max-width: 800px; 
+            margin: 40px auto; 
+            padding: 20px; 
+            color: #333; 
+            background-image: url('background.halal.png'); 
+            background-size: cover;                  
+            background-position: center;             
+            background-attachment: fixed;            
+        }
+        .card { 
+            background: rgba(255, 255, 255, 0.95); 
+            padding: 20px; 
+            border-radius: 8px; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1); 
+            margin-bottom: 20px; 
+        }
+        input, button { padding: 10px; margin: 5px 0; width: 100%; box-sizing: border-box; border-radius: 4px; border: 1px solid #ccc; }
+        button { background-color: #28a745; color: white; border: none; cursor: pointer; font-weight: bold; }
+        button:hover { background-color: #218838; }
+        .admin-btn { background-color: #007bff; }
+        .admin-btn:hover { background-color: #0056b3; }
+        .small-link { background: none; color: #666; font-size: 12px; text-decoration: underline; width: auto; padding: 0; margin-top: 15px; }
+        .small-link:hover { background: none; color: #000; }
+        .cancel-btn { background-color: #dc3545; }
+        .cancel-btn:hover { background-color: #c82333; }
+    </style>
+</head>
+<body>
+
+    <div id="mainPage">
+        <div class="card" style="text-align: center;">
+            <h2>Halal Toyyiban Verification Portal</h2>
+            <button id="connectBtn" style="background-color: #f6851b;">🦊 Connect MetaMask Wallet</button>
+            <p id="walletAddress" style="font-size: 14px; color: #666;"></p>
+        </div>
+
+        <div class="card">
+            <h3>Verify a product here</h3>
+            <p style="font-size: 14px; color: #555;">Search the product name to verify the product's Halal status.</p>
+            <input type="text" id="searchName" placeholder="Enter Product Name">
+            <button id="verifyBtn">Verify Halal Status</button>
+            
+            <div id="resultBox" style="display: none; margin-top: 15px; padding: 15px; background: rgba(233, 236, 239, 0.9); border-radius: 4px;">
+                <p><strong>Product:</strong> <span id="resProd"></span></p>
+                <p><strong>Owner:</strong> <span id="resOwn"></span></p>
+                <p><strong>Expiry Date:</strong> <span id="resExp"></span></p>
+                <p><strong>Status:</strong> <span id="resStatus" style="color: green; font-weight: bold;"></span></p>
+            </div>
+        </div>
+
+        <div style="text-align: center;">
+            <button id="showLoginBtn" class="small-link">Admin Log In</button>
+        </div>
+    </div>
+
+
+    <div id="loginPage" class="card" style="display: none; max-width: 400px; margin: 100px auto; text-align: center;">
+        <h3>Halal Authority Login</h3>
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Password">
+        <button id="loginSubmitBtn" class="admin-btn">Login</button>
+        <button id="cancelLoginBtn" class="cancel-btn">Cancel</button>
+    </div>
+
+
+    <div id="adminPage" style="display: none;">
+        <div class="card" style="text-align: center; border-left: 5px solid #007bff;">
+            <h2>Admin Dashboard</h2>
+            <p>Welcome, Halal Authority.</p>
+        </div>
+
+        <div class="card">
+            <h3>Issue New Halal Certificate</h3>
+            <input type="text" id="prodName" placeholder="Product Name">
+            <input type="text" id="ownName" placeholder="Manufacturer/Owner Name">
+            <input type="date" id="expDate">
+            <button id="addCertBtn" class="admin-btn">Submit to Blockchain</button>
+            <p id="adminStatus" style="color: blue; font-weight: bold;"></p>
+        </div>
+
+        <div class="card">
+            <h3>Certificate Management Table</h3>
+            <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 14px;">
+                <thead>
+                    <tr style="border-bottom: 2px solid #ccc; background-color: #f8f9fa;">
+                        <th style="padding: 10px;">Product Name</th>
+                        <th style="padding: 10px;">Owner</th>
+                        <th style="padding: 10px;">Expiry Date</th>
+                        <th style="padding: 10px;">Status</th>
+                        <th style="padding: 10px;">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="certTableBody">
+                    </tbody>
+            </table>
+        </div>
+
+        <div style="text-align: center;">
+            <button id="logoutBtn" class="cancel-btn" style="width: 200px;">Logout & Return to Home</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
